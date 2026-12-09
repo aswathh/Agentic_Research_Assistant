@@ -8,6 +8,7 @@ dependencies = [
     "en-core-web-lg",
     "fastapi>=0.165.2",
     "fastembed>=0.9.1",
+    "guardrails-ai>=0.11.0",
     "langchain>=1.5.2",
     "langchain-community>=0.4.2",
     "langchain-groq>=1.2.1",
