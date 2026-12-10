@@ -1,0 +1,7 @@
+[
+  {"question": "Which port does Qdrant use for its REST API?", "reference": "Qdrant uses port 6333 for its REST API."},
+  {"question": "What does Langfuse track for each trace?", "reference": "Langfuse tracks latency, token usage and cost per trace."},
+  {"question": "What is a conditional edge in LangGraph?", "reference": "Conditional edges let the agent branch or loop."},
+  {"question": "Which language is Qdrant written in?", "reference": "Qdrant is written in Rust."},
+  {"question": "What does LangGraph checkpointing allow?", "reference": "Checkpointing lets a run be paused and resumed."}
+]
