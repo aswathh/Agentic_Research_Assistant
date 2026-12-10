@@ -18,7 +18,7 @@ async def retrieve(state: State):
 async def write(state: State):
     ctx = "\n\n".join(state["context"])
     prompt = (
-        "Answer using only this context. Respond with JSON only, "
+        "Answer using only this context. Respond with JSON only,Be concise and do not repeat the question"
         'in the form {"answer": "..."}.\n\n'
         f"Context:\n{ctx}\n\nQuestion: {state['question']}"
     )
