@@ -14,8 +14,11 @@ from evals.common import GOLDEN, ask
 
 class GroqJudge(DeepEvalBaseLLM):
     def load_model(self):
-        return ChatGroq(model=settings.groq_model, api_key=settings.groq_api_key)
-
+        return ChatGroq(
+            model="openai/gpt-oss-20b",
+            api_key=settings.groq_api_key,
+            max_retries=8,
+        )
     @staticmethod
     def _parse(text, schema):
         match = re.search(r"\{.*\}", text, re.DOTALL)
