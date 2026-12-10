@@ -17,7 +17,7 @@ class Ask(BaseModel):
 async def ask(body: Ask):
     question = redact(body.question)
     if not await input_allowed(question):
-        raise HTTPException(status_code=400, detail="Blocked by input guardrail")
+        return {"answer": "Blocked by input guardrail", "sources": []}
     result = await graph.ainvoke(
         {"question": question},
         config={"callbacks": [CallbackHandler()]},
