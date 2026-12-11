@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+
 import httpx
 
 GOLDEN = json.loads((Path(__file__).parent / "golden.json").read_text())

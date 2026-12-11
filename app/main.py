@@ -1,12 +1,14 @@
 from dotenv import load_dotenv
+
 load_dotenv()
 
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from fastapi import FastAPI
 from langfuse.langchain import CallbackHandler
+from pydantic import BaseModel
+
 from app.graph import graph
-from app.privacy import redact
 from app.guardrails.nemo_rails import input_allowed
+from app.privacy import redact
 
 app = FastAPI(title="Agentic Research Assistant")
 

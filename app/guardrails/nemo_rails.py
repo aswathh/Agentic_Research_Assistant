@@ -1,5 +1,6 @@
 from nemoguardrails import LLMRails, RailsConfig
 from nemoguardrails.rails.llm.options import RailStatus
+
 from app.graph import llm
 
 _rails = LLMRails(RailsConfig.from_path("app/guardrails/nemo"), llm=llm)

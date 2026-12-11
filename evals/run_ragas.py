@@ -3,6 +3,7 @@ from ragas import EvaluationDataset, evaluate
 from ragas.llms import LangchainLLMWrapper
 from ragas.metrics import Faithfulness, LLMContextRecall
 from ragas.run_config import RunConfig
+
 from app.config import settings
 from evals.common import GOLDEN, ask
 

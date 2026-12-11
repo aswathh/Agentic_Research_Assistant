@@ -2,9 +2,11 @@ from langchain_community.document_loaders import DirectoryLoader, TextLoader
 from langchain_community.embeddings import FastEmbedEmbeddings
 from langchain_qdrant import QdrantVectorStore
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from app.config import settings
 from qdrant_client import QdrantClient
+
+from app.config import settings
 from app.privacy import redact
+
 
 def main():
     docs = DirectoryLoader("data", glob="**/*.*", loader_cls=TextLoader).load()

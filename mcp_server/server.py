@@ -1,6 +1,7 @@
-from mcp.server.fastmcp import FastMCP
 from langchain_community.embeddings import FastEmbedEmbeddings
 from langchain_qdrant import QdrantVectorStore
+from mcp.server.fastmcp import FastMCP
+
 from app.config import settings
 
 mcp = FastMCP("research-docs", host="0.0.0.0", port=8001)

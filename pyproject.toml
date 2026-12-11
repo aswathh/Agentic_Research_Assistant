@@ -41,3 +41,6 @@ en-core-web-lg = { url = "https://github.com/explosion/spacy-models/releases/dow
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
+
+[tool.ruff.lint]
+ignore = ["E402"]

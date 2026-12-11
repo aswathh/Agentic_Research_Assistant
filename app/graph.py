@@ -1,9 +1,12 @@
 from typing import TypedDict
+
 from langchain_groq import ChatGroq
-from langgraph.graph import StateGraph, START, END
+from langgraph.graph import END, START, StateGraph
+
 from app.config import settings
-from app.mcp_client import search_docs
 from app.guardrails.output import validate_answer
+from app.mcp_client import search_docs
+
 
 class State(TypedDict):
     question: str
