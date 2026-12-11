@@ -23,3 +23,7 @@ async def ask(body: Ask):
         config={"callbacks": [CallbackHandler()]},
     )
     return {"answer": result["answer"], "sources": result["context"]}
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}

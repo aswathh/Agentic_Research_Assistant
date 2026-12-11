@@ -3,7 +3,7 @@ from langchain_community.embeddings import FastEmbedEmbeddings
 from langchain_qdrant import QdrantVectorStore
 from app.config import settings
 
-mcp = FastMCP("research-docs", host="127.0.0.1", port=8001)
+mcp = FastMCP("research-docs", host="0.0.0.0", port=8001)
 
 store = QdrantVectorStore.from_existing_collection(
     embedding=FastEmbedEmbeddings(),
