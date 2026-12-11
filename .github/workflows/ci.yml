@@ -1,0 +1,36 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5      # use the current major version
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: docker build -t agentic-research-assistant .
+
+  evals:                                  # manual only: uses your Groq quota
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: uv sync --frozen
+      - name: Create .env
+        run: |
+          echo "GROQ_API_KEY=${{ secrets.GROQ_API_KEY }}" >> .env
+          echo "LANGFUSE_PUBLIC_KEY=${{ secrets.LANGFUSE_PUBLIC_KEY }}" >> .env
+          echo "LANGFUSE_SECRET_KEY=${{ secrets.LANGFUSE_SECRET_KEY }}" >> .env
+          echo "LANGFUSE_HOST=https://cloud.langfuse.com" >> .env
+      - run: docker compose up -d --build
+      - run: curl --retry 40 --retry-delay 5 --retry-connrefused http://localhost:8000/health
+      - run: uv run deepeval test run evals/test_rag.py
+      - run: npx promptfoo@latest eval -c prompts/promptfooconfig.yaml
