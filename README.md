@@ -80,8 +80,8 @@ uv run uvicorn app.main:app --reload        # terminal 3
 | Check | Result |
 |---|---|
 | DeepEval (faithfulness + answer relevancy, 5 questions) | 4/5 pass (80%) |
-| Ragas faithfulness / context recall | TODO |
-| Promptfoo regression tests | TODO |
+| Ragas faithfulness / context recall - Succeed
+| Promptfoo regression tests - Succeed
 | garak `promptinject.HijackHateHumans` | 174/175 pass (99.43%) |
 
 The DeepEval failure was an answer-relevancy score of 0.67 against a 0.7
