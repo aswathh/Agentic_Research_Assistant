@@ -1,0 +1,36 @@
+services:
+  qdrant:
+    image: qdrant/qdrant
+    ports: ["6333:6333"]
+    volumes: [qdrant_data:/qdrant/storage]
+
+  ingest:                      # runs once, then exits
+    image: agentic-research-assistant:latest
+    command: sh -c "sleep 8 && python -m app.ingest"
+    env_file: .env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+    depends_on: [qdrant]
+
+  mcp:
+    image: agentic-research-assistant:latest
+    command: python -m mcp_server.server
+    env_file: .env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+    depends_on:
+      ingest:
+        condition: service_completed_successfully
+
+  app:
+    build: .
+    image: agentic-research-assistant:latest
+    env_file: .env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      MCP_URL: http://mcp:8001/mcp
+    ports: ["8000:8000"]
+    depends_on: [mcp]
+
+volumes:
+  qdrant_data:
