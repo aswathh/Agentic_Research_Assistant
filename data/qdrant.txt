@@ -1,0 +1,1 @@
+Qdrant is an open-source vector database written in Rust. It stores embeddings along with a JSON payload and supports filtered similarity search. Qdrant listens on port 6333 for its REST API and port 6334 for gRPC. Data is organized into collections, and each collection has a fixed vector size and a distance metric such as cosine.

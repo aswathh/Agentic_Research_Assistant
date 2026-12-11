@@ -1,0 +1,1 @@
+Langfuse is an open-source observability platform for LLM applications. It records traces, which are made up of nested spans for each LLM call, retrieval step, and tool call. Langfuse tracks latency, token usage, and cost per trace. It also supports prompt management, datasets, and evaluation scores attached to traces.
